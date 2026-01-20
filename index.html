@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Invoice Generator</title>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+  <div class="container invoice">
+    <h1>Invoice Generator</h1>
+
+    <div style="text-align: center;">
+      <input type="file" id="logoInput" accept="image/*" onchange="loadLogo(event)" />
+      <br>
+      <img id="companyLogo" src="" style="max-height: 80px; display: none; margin-top: 10px;" />
+    </div>
+
+    <div class="invoice-header">
+      <input type="text" id="invoiceNumber" placeholder="Invoice #" />
+      <input type="date" id="invoiceDate" />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="itemsBody">
+        <!-- Dynamic rows -->
+      </tbody>
+    </table>
+
+    <button onclick="addItem()">+ Add Item</button>
+
+    <div class="flex">
+      <div>
+        <label>Tax (%)</label>
+        <input type="number" id="taxRate" value="0" onchange="updateTotals()" />
+      </div>
+      <div>
+        <label>Discount ($)</label>
+        <input type="number" id="discount" value="0" onchange="updateTotals()" />
+      </div>
+    </div>
+
+    <div class="total-section">
+      <div>Subtotal: $<span id="subtotal">0.00</span></div>
+      <div>Tax: $<span id="taxAmount">0.00</span></div>
+      <div>Discount: $<span id="discountAmount">0.00</span></div>
+      <div><strong>Total: $<span id="grandTotal">0.00</span></strong></div>
+    </div>
+
+    <button onclick="window.print()">🖨️ Print</button>
+    <button onclick="downloadPDF()">⬇️ Download PDF</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
